@@ -28,7 +28,7 @@ import {
   type VehiclePlateOptions,
   type VinOptions,
 } from 'ngx-signal-forms-pl/core';
-import { PolishErrorKind } from './messages';
+import { PolishErrorKind, type PolishErrorParams } from './messages';
 import {
   injectPolishErrorFactory,
   isEmpty,
@@ -252,10 +252,7 @@ export function vin<TPathKind extends PathKind = PathKind.Root>(
 function validateFormat<TOptions extends object, TPathKind extends PathKind>(
   path: StringPath<TPathKind>,
   config: (TOptions & PolishValidatorConfig<string, TPathKind>) | undefined,
-  kind: Exclude<
-    PolishErrorKind,
-    typeof PolishErrorKind.PeselMinAge | typeof PolishErrorKind.PeselMaxAge
-  >,
+  kind: Exclude<PolishErrorKind, keyof PolishErrorParams>,
   isValid: (value: string, options?: TOptions) => boolean,
 ): void {
   validateValue(path, config, (value) => (isValid(value, config) ? undefined : { kind }));

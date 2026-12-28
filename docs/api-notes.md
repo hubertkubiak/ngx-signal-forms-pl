@@ -10,4 +10,5 @@ What the library relies on, checked in the `.d.ts` files and sources of `@angula
 - **Finding an error.** `field().getError(kind)` returns an error by kind. `hasPolishError()` adds type checking of the kind.
 - **Dates.** `<input type="date">` bound to a `Date | null` model uses `valueAsDate`, which is midnight **UTC**. That is why `parsePesel()` returns UTC midnight and `toIsoDate()` treats it separately.
 - **Async validation.** `validateAsync()` and `validateHttp()` start only when the synchronous validators of the field pass. `onSuccess` runs inside a `computed`, so it must not write to signals.
+- **Debounce.** `validateAsync({ debounce })` delays changes, but the initial value of a field is checked at once.
 - **Builder.** Angular 22.3 deprecates the ng-packagr builder in favour of `@angular/build:library`. Entry points are the keys of `exports` in the library's `package.json`.
