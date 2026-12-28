@@ -1,4 +1,5 @@
 export * from 'ngx-signal-forms-pl/core';
+export * from './lib/cross-field';
 export { hasPolishError } from './lib/has-polish-error';
 export {
   EN_MESSAGES,
@@ -15,4 +16,5 @@ export {
   type PolishValidationError,
   type PolishValidatorConfig,
 } from './lib/polish-error';
+export * from './lib/provide-messages';
 export * from './lib/validators';
