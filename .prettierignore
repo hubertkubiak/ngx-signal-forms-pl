@@ -1,0 +1,10 @@
+dist
+coverage
+.angular
+node_modules
+package-lock.json
+README.md
+spec.md
+CHANGELOG.md
+**/*.data.ts
+.changeset/*.md

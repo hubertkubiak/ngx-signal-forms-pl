@@ -1,0 +1,47 @@
+{
+  "name": "ngx-signal-forms-pl",
+  "version": "0.0.0",
+  "description": "Polish validators (PESEL, NIP, REGON, IBAN, VIN and more) for Angular Signal Forms. Zero dependencies.",
+  "keywords": [
+    "angular",
+    "signal-forms",
+    "signals",
+    "forms",
+    "validators",
+    "pesel",
+    "nip",
+    "regon",
+    "iban",
+    "nrb",
+    "vin",
+    "ksiega-wieczysta",
+    "polish",
+    "poland"
+  ],
+  "license": "MIT",
+  "author": "Hubert Kubiak-Zwoliński",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hubertkubiak/ngx-signal-forms-pl.git",
+    "directory": "projects/ngx-signal-forms-pl"
+  },
+  "homepage": "https://github.com/hubertkubiak/ngx-signal-forms-pl#readme",
+  "bugs": "https://github.com/hubertkubiak/ngx-signal-forms-pl/issues",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/forms": "^22.0.0"
+  },
+  "exports": {
+    ".": "./src/public-api.ts",
+    "./core": "./core/src/public-api.ts",
+    "./testing": "./testing/src/public-api.ts",
+    "./vat": "./vat/src/public-api.ts",
+    "./banks": "./banks/src/public-api.ts"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
