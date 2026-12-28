@@ -37,6 +37,8 @@ export type PolishErrorKind = (typeof PolishErrorKind)[keyof typeof PolishErrorK
 export interface PolishErrorParams {
   'pl.pesel.minAge': { minAge: number };
   'pl.pesel.maxAge': { maxAge: number };
+  /** Status from the VAT white list, e.g. `Zwolniony`. */
+  'pl.vat.inactive': { statusVat: string | null };
 }
 
 /** A complete set of messages. A missing one is a compilation error. */

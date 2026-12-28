@@ -54,7 +54,10 @@ describe('providePolishFormsMessages', () => {
   it('has all messages in both languages', () => {
     for (const messages of [PL_MESSAGES, EN_MESSAGES]) {
       for (const message of Object.values(messages)) {
-        const text = typeof message === 'function' ? message({ minAge: 18, maxAge: 18 }) : message;
+        const text =
+          typeof message === 'function'
+            ? message({ minAge: 18, maxAge: 18, statusVat: 'Zwolniony' })
+            : message;
         expect(text).toMatch(/\S/);
       }
     }
