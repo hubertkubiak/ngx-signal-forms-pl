@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="128" height="128" role="img" aria-label="ngx-signal-forms-pl logo">
+    <clipPath id="logo"><rect x="4" y="8" width="56" height="48" rx="12"/></clipPath>
+    <g clip-path="url(#logo)">
+      <rect x="4" y="8" width="56" height="24" fill="#ffffff"/>
+      <rect x="4" y="32" width="56" height="24" fill="#d4213d"/>
+    </g>
+    <rect x="4" y="8" width="56" height="48" rx="12" fill="none" stroke="#d0d7de" stroke-width="1.5"/>
+    <path d="M19 33l9 9 17-20" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M19 33l9 9 17-20" fill="none" stroke="#1f2328" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
