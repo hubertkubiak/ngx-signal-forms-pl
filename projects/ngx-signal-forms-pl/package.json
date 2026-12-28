@@ -1,6 +1,6 @@
 {
   "name": "ngx-signal-forms-pl",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Polish validators (PESEL, NIP, REGON, IBAN, VIN and more) for Angular Signal Forms. Zero dependencies.",
   "keywords": [
     "angular",
