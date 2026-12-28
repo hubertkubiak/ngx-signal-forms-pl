@@ -8,3 +8,4 @@ spec.md
 CHANGELOG.md
 **/*.data.ts
 .changeset/*.md
+.github/modernize
