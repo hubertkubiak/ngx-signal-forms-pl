@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">ngx-signal-forms-pl</title>
+  <desc id="desc">Polish validators for Angular Signal Forms: PESEL, NIP, REGON, IBAN and more.</desc>
+  <style>
+    .slot { opacity: 0; animation: cycle 9s infinite; }
+    .slot2 { animation-delay: 3s; }
+    .slot3 { animation-delay: 6s; }
+    @keyframes cycle {
+      0% { opacity: 0; transform: translateY(8px); }
+      5%, 28% { opacity: 1; transform: translateY(0); }
+      33%, 100% { opacity: 0; transform: translateY(-8px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .slot { animation: none; }
+      .slot1 { opacity: 1; }
+    }
+  </style>
+  <rect x="1" y="1" width="1198" height="358" rx="24" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <g transform="translate(568 24)">
+    <clipPath id="mark"><rect x="4" y="8" width="56" height="48" rx="12"/></clipPath>
+    <g clip-path="url(#mark)">
+      <rect x="4" y="8" width="56" height="24" fill="#ffffff"/>
+      <rect x="4" y="32" width="56" height="24" fill="#d4213d"/>
+    </g>
+    <rect x="4" y="8" width="56" height="48" rx="12" fill="none" stroke="#d0d7de" stroke-width="1.5"/>
+    <path d="M19 33l9 9 17-20" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M19 33l9 9 17-20" fill="none" stroke="#1f2328" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+    <text x="600" y="160" text-anchor="middle" font-size="68" font-weight="800" fill="#1f2328" letter-spacing="-2">ngx-signal-forms<tspan fill="#d4213d">-pl</tspan></text>
+    <text x="600" y="204" text-anchor="middle" font-size="26" fill="#656d76">Polish validators for Angular Signal Forms</text>
+    <rect x="286" y="250" width="628" height="64" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="2"/>
+    <g class="slot slot1">
+      <text x="310" y="291" font-size="24" font-weight="600" fill="#656d76">PESEL</text>
+      <text x="400" y="291" font-size="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#1f2328">44051401359</text>
+    </g>
+    <g class="slot slot2">
+      <text x="310" y="291" font-size="24" font-weight="600" fill="#656d76">NIP</text>
+      <text x="400" y="291" font-size="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#1f2328">123-456-32-18</text>
+    </g>
+    <g class="slot slot3">
+      <text x="310" y="291" font-size="24" font-weight="600" fill="#656d76">IBAN</text>
+      <text x="400" y="291" font-size="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#1f2328">PL61 1090 1014 0000 0712 1981 2874</text>
+    </g>
+    <path d="M868 282l9 9 15-18" fill="none" stroke="#1a7f37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,100 @@
+<fieldset class="segmented">
+  <legend class="label">Customer</legend>
+  <label><input type="radio" value="person" [formField]="form().type" /><span>person</span></label>
+  <label
+    ><input type="radio" value="company" [formField]="form().type" /><span>company</span></label
+  >
+</fieldset>
+
+@if (isPerson()) {
+  <app-field
+    label="PESEL"
+    placeholder="44051401359"
+    [field]="form().pesel"
+    [example]="examples.pesel"
+  />
+
+  <section class="pair">
+    <div>
+      <label class="field">
+        <span class="label">Date of birth <span class="muted">(from PESEL)</span></span>
+        <input
+          type="date"
+          [formField]="form().birthDate"
+          [class.bad]="form().birthDate().invalid()"
+        />
+      </label>
+      @for (error of form().birthDate().errors(); track error.kind) {
+        <p class="error" aria-live="polite">{{ error.message }}</p>
+      }
+    </div>
+    <div>
+      <label class="field">
+        <span class="label">Sex <span class="muted">(from PESEL)</span></span>
+        <select [formField]="form().sex" [class.bad]="form().sex().invalid()">
+          <option value=""></option>
+          <option value="female">female</option>
+          <option value="male">male</option>
+        </select>
+      </label>
+      @for (error of form().sex().errors(); track error.kind) {
+        <p class="error" aria-live="polite">{{ error.message }}</p>
+      }
+    </div>
+    <p class="info wide">Change the date or sex to see a cross-field error on the right field.</p>
+    <pre
+      class="wide"
+    ><code>peselMatches(p.pesel, &#123; birthDate: p.birthDate, sex: p.sex &#125;);</code></pre>
+  </section>
+
+  <app-field
+    label="Identity card"
+    hint="dowód osobisty"
+    placeholder="ABA300000"
+    [field]="form().idCard"
+    [example]="examples.idCard"
+  />
+  <app-field
+    label="Passport"
+    hint="required without a PESEL"
+    placeholder="ZS0000177"
+    [field]="form().passport"
+    [example]="examples.passport"
+  />
+} @else {
+  <app-field label="NIP" placeholder="123-456-32-18" [field]="form().nip" [example]="examples.nip">
+    <label class="check">
+      <input type="checkbox" [formField]="form().checkVat" />
+      Check on the VAT white list. Sends the NIP to the Ministry of Finance (limit: 100 a day).
+    </label>
+    @if (company(); as found) {
+      <p class="info">
+        <b>{{ found.name }}</b><br />VAT status: {{ found.statusVat }}
+      </p>
+    }
+  </app-field>
+}
+
+<app-field
+  label="Bank account"
+  hint="NRB"
+  placeholder="61 1090 1014 0000 0712 1981 2874"
+  [field]="form().nrb"
+  [example]="examples.nrb"
+>
+  @if (bank(); as found) {
+    <p class="info">🏦 {{ found.name }}</p>
+  }
+</app-field>
+<app-field
+  label="Postal code"
+  placeholder="00-950"
+  [field]="form().postalCode"
+  [example]="examples.postalCode"
+/>
+<app-field
+  label="Mobile phone"
+  placeholder="+48 501 234 567"
+  [field]="form().phone"
+  [example]="examples.phone"
+/>

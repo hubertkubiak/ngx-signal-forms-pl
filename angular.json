@@ -69,8 +69,8 @@
             "tsConfig": "projects/playground/tsconfig.app.json",
             "assets": [
               {
-                "glob": "**/*",
-                "input": "projects/playground/public"
+                "glob": "logo.svg",
+                "input": "assets"
               }
             ],
             "styles": ["projects/playground/src/styles.css"],

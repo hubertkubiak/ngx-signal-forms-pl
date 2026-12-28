@@ -10,7 +10,8 @@
     "coverage": "ng test ngx-signal-forms-pl --watch=false --coverage",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "typecheck": "tsc --noEmit -p projects/ngx-signal-forms-pl/tsconfig.lib.json && tsc --noEmit -p projects/ngx-signal-forms-pl/tsconfig.spec.json"
+    "typecheck": "tsc --noEmit -p projects/ngx-signal-forms-pl/tsconfig.lib.json && tsc --noEmit -p projects/ngx-signal-forms-pl/tsconfig.spec.json",
+    "build:playground": "ng build playground --base-href /ngx-signal-forms-pl/"
   },
   "private": true,
   "packageManager": "npm@11.16.0",
