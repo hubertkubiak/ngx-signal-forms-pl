@@ -22,7 +22,11 @@ jobs:
         include:
           - { name: Lint and typecheck, run: npm run lint && npm run typecheck }
           - { name: Test with coverage, run: npm run coverage }
-          - { name: Build, run: npm run build }
+          - {
+              name: Build and check package,
+              run: npm run build && npm run check:package && npm run size,
+            }
+          - { name: Smoke test in a new Angular 22 app, run: npm run build && npm run smoke }
           - { name: Build playground, run: npm run build:playground }
     steps:
       - uses: actions/checkout@v7

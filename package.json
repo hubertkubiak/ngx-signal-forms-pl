@@ -11,7 +11,12 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit -p projects/ngx-signal-forms-pl/tsconfig.lib.json && tsc --noEmit -p projects/ngx-signal-forms-pl/tsconfig.spec.json",
-    "build:playground": "ng build playground --base-href /ngx-signal-forms-pl/"
+    "build:playground": "ng build playground --base-href /ngx-signal-forms-pl/",
+    "check:package": "publint dist/ngx-signal-forms-pl && attw --pack dist/ngx-signal-forms-pl --profile esm-only",
+    "size": "size-limit",
+    "smoke": "bash scripts/smoke-test.sh",
+    "changeset": "changeset",
+    "release": "node scripts/publish.mjs"
   },
   "private": true,
   "packageManager": "npm@11.16.0",
@@ -45,5 +50,8 @@
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.78.0",
     "vitest": "^5.0.0"
-  }
+  },
+  "workspaces": [
+    "projects/ngx-signal-forms-pl"
+  ]
 }
