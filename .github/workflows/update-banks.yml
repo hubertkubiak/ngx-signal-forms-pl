@@ -1,0 +1,52 @@
+name: Update bank list
+
+on:
+  schedule:
+    - cron: '17 5 2 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: update-banks
+
+jobs:
+  update:
+    name: Check the NBP register
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node scripts/update-banks.mjs
+      # CI does not run on pull requests opened by GITHUB_TOKEN, so test here.
+      - run: npm test
+      - name: Open a pull request if the list changed
+        run: |
+          if git diff --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          cat > .changeset/update-banks.md <<'MD'
+          ---
+          'ngx-signal-forms-pl': patch
+          ---
+
+          Update the bank list in `ngx-signal-forms-pl/banks` from the NBP register.
+          MD
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -C chore/update-banks
+          git add projects/ngx-signal-forms-pl/banks .changeset/update-banks.md
+          git commit -m 'fix(banks): update the bank list from the NBP register'
+          git push --force origin chore/update-banks
+          gh pr view chore/update-banks --json state --jq .state 2>/dev/null | grep -q OPEN ||
+            gh pr create --base main --head chore/update-banks \
+              --title 'fix(banks): update the bank list' \
+              --body 'Monthly update from the NBP register (EWIB). Tests passed in the workflow that opened this pull request.'
+        env:
+          GH_TOKEN: ${{ github.token }}
