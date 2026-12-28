@@ -43,17 +43,9 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "projects/ngx-signal-forms-pl/tsconfig.spec.json",
-            "coverageInclude": [
-              "projects/ngx-signal-forms-pl/**/*.ts"
-            ],
-            "coverageExclude": [
-              "**/*.spec.ts",
-              "**/public-api.ts"
-            ],
-            "coverageReporters": [
-              "text",
-              "html"
-            ],
+            "coverageInclude": ["projects/ngx-signal-forms-pl/**/*.ts"],
+            "coverageExclude": ["**/*.spec.ts", "**/public-api.ts"],
+            "coverageReporters": ["text", "html"],
             "coverageThresholds": {
               "statements": 100,
               "branches": 100,
@@ -81,9 +73,7 @@
                 "input": "projects/playground/public"
               }
             ],
-            "styles": [
-              "projects/playground/src/styles.css"
-            ],
+            "styles": ["projects/playground/src/styles.css"],
             "outputPath": "dist/playground"
           },
           "configurations": {
