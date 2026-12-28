@@ -1,0 +1,46 @@
+name: Wrong validation result
+description: A correct number is rejected, or a wrong one is accepted (zły wynik walidacji)
+title: 'Wrong result: '
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ **Do not paste a real PESEL, identity card or passport number of any person.** This page is public. Use a made-up number with the same problem.
+        **Nie wklejaj prawdziwych danych żadnej osoby.** Możesz pisać po polsku.
+  - type: input
+    id: function
+    attributes:
+      label: Function (funkcja)
+      placeholder: vehiclePlate
+    validations:
+      required: true
+  - type: input
+    id: value
+    attributes:
+      label: Value (wartość)
+      placeholder: WA 12345
+    validations:
+      required: true
+  - type: dropdown
+    id: expected
+    attributes:
+      label: Expected result (oczekiwany wynik)
+      options:
+        - valid (poprawny)
+        - invalid (niepoprawny)
+        - other, described below (inny, opisany niżej)
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source (źródło)
+      description: A regulation, an official page or another reference that confirms the expected result.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of ngx-signal-forms-pl
+      placeholder: 0.1.0

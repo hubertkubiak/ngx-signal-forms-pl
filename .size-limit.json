@@ -1,0 +1,55 @@
+[
+  {
+    "name": "ngx-signal-forms-pl (all validators)",
+    "path": "dist/ngx-signal-forms-pl/fesm2022/ngx-signal-forms-pl.mjs",
+    "ignore": [
+      "@angular/core",
+      "@angular/common",
+      "@angular/common/http",
+      "@angular/forms",
+      "@angular/forms/signals"
+    ],
+    "limit": "8 kB"
+  },
+  {
+    "name": "ngx-signal-forms-pl ({ pesel, nip })",
+    "path": "dist/ngx-signal-forms-pl/fesm2022/ngx-signal-forms-pl.mjs",
+    "import": "{ pesel, nip }",
+    "ignore": [
+      "@angular/core",
+      "@angular/common",
+      "@angular/common/http",
+      "@angular/forms",
+      "@angular/forms/signals"
+    ],
+    "limit": "3 kB"
+  },
+  {
+    "name": "ngx-signal-forms-pl/core",
+    "path": "dist/ngx-signal-forms-pl/fesm2022/ngx-signal-forms-pl-core.mjs",
+    "limit": "6 kB"
+  },
+  {
+    "name": "ngx-signal-forms-pl/testing",
+    "path": "dist/ngx-signal-forms-pl/fesm2022/ngx-signal-forms-pl-testing.mjs",
+    "limit": "6 kB"
+  },
+  {
+    "name": "ngx-signal-forms-pl/vat",
+    "path": "dist/ngx-signal-forms-pl/fesm2022/ngx-signal-forms-pl-vat.mjs",
+    "import": "{ vatWhitelist }",
+    "ignore": [
+      "@angular/core",
+      "@angular/common",
+      "@angular/common/http",
+      "@angular/forms",
+      "@angular/forms/signals"
+    ],
+    "limit": "4 kB"
+  },
+  {
+    "name": "ngx-signal-forms-pl/banks",
+    "path": "dist/ngx-signal-forms-pl/fesm2022/ngx-signal-forms-pl-banks.mjs",
+    "limit": "10 kB"
+  }
+]
